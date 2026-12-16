@@ -1,0 +1,35 @@
+# Nexthour Nuvio deployment blueprint.
+#
+# One-click: Render dashboard -> New -> Blueprint -> pick this repo.
+# Runtime: native Node (server.js honours $PORT). Free tier works; expect
+# spin-down sleep. The Python backend calls this service's Stremio stream
+# endpoint directly via NUVIO_BASE_URL — no Stremio app is involved.
+#
+# Required env (set values in the Render dashboard only):
+#   TMDB_API_KEY         (free key from themoviedb.org)
+# Optional env:
+#   DISABLE_CACHE=false  DISABLE_STREAM_CACHE=false
+#   ENABLE_PSTREAM_API=false
+#   FEBBOX_COOKIES       (your own FebBox ui cookie(s), comma-separated;
+#                         never commit real values — cookies.txt is ignored)
+services:
+  - type: web
+    name: nexthour-nuvio
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /manifest.json
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: TMDB_API_KEY
+        sync: false
+      - key: DISABLE_CACHE
+        value: "false"
+      - key: DISABLE_STREAM_CACHE
+        value: "false"
+      - key: ENABLE_PSTREAM_API
+        value: "false"
+      - key: FEBBOX_COOKIES
+        sync: false
