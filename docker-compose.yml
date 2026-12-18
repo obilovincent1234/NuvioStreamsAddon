@@ -4,7 +4,10 @@ services:
     image: nuvio-streams-addon:latest
     container_name: nuvio-streams-addon
     ports:
-      - "7000:7000"
+      # server.js listens on $PORT (default 7777) — keep in sync.
+      - "7777:7777"
+    environment:
+      - PORT=7777
     env_file:
       - .env
     restart: unless-stopped

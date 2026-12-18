@@ -1,6 +1,6 @@
 const axios = require('axios');
 const cheerio = require('cheerio');
-const { VM } = require('vm2');
+// NOTE: an unused unsafe-sandbox import was removed here (see audit report).
 const FormData = require('form-data');
 const pLimit = require('p-limit').default;
 const inquirer = require('inquirer');
